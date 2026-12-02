@@ -516,6 +516,7 @@ main:focus { outline: none; }
 /* stretch: las dos tarjetas de una fila miden lo mismo */
 .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; align-items: stretch; }
 .project { border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.3s; }
+.project-solo { grid-column: 1 / -1; justify-self: center; width: calc(50% - 18px); }
 .project-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; }
 .project-featured .mockup { margin: 28px 0 28px 28px; }
 
@@ -651,6 +652,7 @@ main:focus { outline: none; }
 }
 .demo-creds button:hover { border-color: #61dafb; color: #61dafb; }
 .demo-creds button svg { color: #61dafb; }
+.tag.tag-own { color: #d9b8ff; border-color: rgba(180, 107, 255, 0.55); background: rgba(180, 107, 255, 0.14); }
 .tag.tag-demo { display: inline-flex; align-items: center; gap: 6px; color: #61dafb; border-color: rgba(97, 218, 251, 0.5); background: rgba(97, 218, 251, 0.1); }
 .tag-client { color: var(--green); border-color: rgba(122, 222, 48, 0.5); background: rgba(122, 222, 48, 0.1); }
 .project-body h3 { font-size: 1.7rem; font-weight: 700; }
@@ -1069,6 +1071,7 @@ main:focus { outline: none; }
   .hero { padding: 110px 16px 60px; }
   .hero-role { width: 100%; }
   .cards-3, .steps, .services-grid, .projects-grid { grid-template-columns: 1fr; gap: 24px; }
+  .project-solo { width: 100%; }
   .section-tag { font-size: 1.1rem; }
   .filters { border-radius: 20px; margin-top: -16px; }
   .filter { padding: 8px 14px; font-size: 0.85rem; }

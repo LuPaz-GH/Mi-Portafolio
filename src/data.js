@@ -43,6 +43,19 @@ const proyectosBase = [
     stack: ['React', 'Vite', 'Three.js', 'WordPress API'],
   },
   {
+    id: 'tukma',
+    nombre: 'Tukma South Code',
+    categoria: 1,
+    propio: true,
+    // todavía no se lanzó: se muestra sin link en vivo hasta que tenga su sitio definitivo
+    enConstruccion: true,
+    imagen: 'Imagenes/proyectos/tukma.jpg',
+    dominio: 'jade-arithmetic-8d7036.netlify.app',
+    demo: 'https://jade-arithmetic-8d7036.netlify.app/',
+    repo: 'https://github.com/LuPaz-GH/Tukma_SouthCode',
+    stack: ['React', 'Vite', 'Bootstrap', 'Sass'],
+  },
+  {
     id: 'syncra',
     nombre: 'Syncra Studios',
     categoria: 1,
@@ -160,6 +173,7 @@ const es = {
     categorias: ['Todos', 'Sitios web', 'Sistemas de gestión', 'E-commerce'],
     filtrar: 'Filtrar proyectos por categoría',
     cliente: 'Cliente real',
+    propio: 'Emprendimiento propio',
     construccion: 'En construcción',
     proximamente: 'Próximamente',
     verSitio: 'Ver sitio',
@@ -180,6 +194,10 @@ const es = {
       mujeres: {
         resumen: 'Nuevo sitio institucional de la Fundación Mujeres en Red, que acompaña a mujeres del NOA en su desarrollo personal, profesional y comunitario.',
         puntos: ['Diseño y desarrollo completo, con una flor 3D animada', 'Programado desde cero en React; las notas y el catálogo se cargan desde WordPress', 'Programas, eventos, blog, catálogo y donaciones'],
+      },
+      tukma: {
+        resumen: 'Sitio de Tukma South Code, el emprendimiento de desarrollo de software que fundé junto a tres compañeros de la facultad.',
+        puntos: ['Bilingüe, con animaciones y una "constelación" interactiva de tecnologías', 'Servicios, historia, equipo, preguntas frecuentes y contacto'],
       },
       syncra: {
         resumen: 'Web del servicio de subtitulado inclusivo y accesibilidad de Mujeres en Red.',
@@ -383,6 +401,7 @@ const en = {
     categorias: ['All', 'Websites', 'Management systems', 'E-commerce'],
     filtrar: 'Filter projects by category',
     cliente: 'Real client',
+    propio: 'My own venture',
     construccion: 'Under construction',
     proximamente: 'Coming soon',
     verSitio: 'Visit site',
@@ -403,6 +422,10 @@ const en = {
       mujeres: {
         resumen: 'New institutional website for Fundación Mujeres en Red, a foundation supporting women in northern Argentina in their personal, professional and community growth.',
         puntos: ['Full design and development, with an animated 3D flower', 'Built from scratch in React; news and catalog are managed in WordPress', 'Programs, events, blog, catalog and donations'],
+      },
+      tukma: {
+        resumen: 'Website for Tukma South Code, the software development studio I co-founded with three classmates from university.',
+        puntos: ['Bilingual, with animations and an interactive tech "constellation"', 'Services, story, team, FAQ and contact'],
       },
       syncra: {
         resumen: "Website for Mujeres en Red's inclusive captioning and accessibility service.",

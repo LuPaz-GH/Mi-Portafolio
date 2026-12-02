@@ -64,11 +64,11 @@ function DemoCredentials({ c, labels }) {
   );
 }
 
-function ProjectCard({ p, featured, labels, onCase }) {
+function ProjectCard({ p, featured, solo, labels, onCase }) {
   return (
     <motion.article
       layout
-      className={`project glass ${featured ? 'project-featured' : ''}`}
+      className={`project glass ${featured ? 'project-featured' : ''} ${solo ? 'project-solo' : ''}`}
       initial={{ opacity: 0, y: 40, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
@@ -79,6 +79,7 @@ function ProjectCard({ p, featured, labels, onCase }) {
       <div className="project-body">
         <div className="project-tags">
           {p.cliente && <span className="tag tag-client mono">● {labels.cliente}</span>}
+          {p.propio && <span className="tag tag-own mono">★ {labels.propio}</span>}
           {p.enConstruccion && <span className="tag tag-wip mono">{labels.construccion}</span>}
           {p.demoAbierta && <span className="tag tag-demo mono"><LuPlay /> {labels.demoTag}</span>}
           <span className="tag mono">{p.categoriaLabel}</span>
@@ -156,9 +157,15 @@ export default function Projects() {
 
       <motion.div layout className="projects-grid">
         <AnimatePresence mode="popLayout">
-          {visibles.map((p) => (
-            <ProjectCard key={p.id} p={p} featured={filtro === 0 && p.destacado} labels={pr} onCase={(p) => setCasoId(p.id)} />
-          ))}
+          {visibles.map((p, i) => {
+            const featured = filtro === 0 && p.destacado;
+            const enGrilla = visibles.filter((v) => !(filtro === 0 && v.destacado)).length;
+            // si la última tarjeta queda sola en su fila, se centra
+            const solo = !featured && i === visibles.length - 1 && enGrilla % 2 === 1;
+            return (
+              <ProjectCard key={p.id} p={p} featured={featured} solo={solo} labels={pr} onCase={(p) => setCasoId(p.id)} />
+            );
+          })}
         </AnimatePresence>
       </motion.div>
 
